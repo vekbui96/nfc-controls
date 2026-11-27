@@ -1,0 +1,339 @@
+/*
+ * <nfc-controls> base + runner. Commons semantic roles and scale tokens ONLY
+ * (they inherit through the shadow root); test/styles.test.ts enforces it.
+ * No colour literals, no font names, no custom properties of our own.
+ */
+
+:host {
+  display: block;
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  line-height: var(--leading-body);
+  -webkit-tap-highlight-color: transparent;
+}
+
+:host([mode="runner"]) {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+}
+
+:host([data-theme="dark"]) {
+  color-scheme: dark;
+}
+
+:host([data-theme="light"]) {
+  color-scheme: light;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+.nfc {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Standalone page: a gutter and a column. Embedded, the host owns both. */
+:host(:not([embedded])) .nfc {
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: var(--space-4);
+}
+
+p,
+h1,
+h2,
+ul {
+  margin: 0;
+}
+
+.vh {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* ---------- Buttons ---------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: var(--tap);
+  min-width: var(--tap);
+  padding: 0 var(--space-4);
+  border: var(--hairline) solid transparent;
+  border-radius: var(--radius);
+  font: inherit;
+  font-weight: var(--weight-semibold);
+  line-height: 1;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.btn:disabled {
+  cursor: default;
+  opacity: 0.7;
+}
+
+.btn--primary {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.btn--secondary {
+  background: var(--surface);
+  color: var(--text);
+  border-color: var(--line-strong);
+}
+
+.btn--danger {
+  background: var(--danger);
+  color: var(--on-danger);
+}
+
+.btn--ghost {
+  background: transparent;
+  color: var(--accent);
+  padding-inline: var(--space-2);
+}
+
+/* The Run button: full column width, 64px tall, in the thumb's reach. */
+.btn--big {
+  width: 100%;
+  min-height: calc(var(--tap) + var(--space-5));
+  border-radius: var(--radius-lg);
+  font-size: var(--text-md);
+}
+
+@media (hover: hover) {
+  .btn--primary:not(:disabled):hover {
+    background: var(--accent-hover);
+  }
+  .btn--secondary:not(:disabled):hover {
+    background: var(--surface-2);
+  }
+  .btn--ghost:not(:disabled):hover {
+    color: var(--accent-hover);
+  }
+}
+
+.spin {
+  width: var(--space-4);
+  height: var(--space-4);
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: var(--radius-full);
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+/* ---------- Runner ---------- */
+
+.r {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-8);
+}
+
+.r__body {
+  display: grid;
+  gap: var(--space-2);
+  align-content: start;
+}
+
+.r__eyebrow {
+  color: var(--text-muted);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.r__name {
+  font-family: var(--font-display);
+  font-size: var(--text-2xl);
+  font-weight: var(--weight-medium);
+  line-height: var(--leading-tight);
+  overflow-wrap: anywhere;
+  margin-bottom: var(--space-2);
+}
+
+.r__name--quiet {
+  font-size: var(--text-xl);
+}
+
+.r__what {
+  font-size: var(--text-md);
+  font-weight: var(--weight-semibold);
+}
+
+.r__detail {
+  color: var(--text-muted);
+}
+
+.r__offline {
+  margin-top: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius);
+  background: var(--warn-bg);
+  color: var(--text);
+  font-size: var(--text-sm);
+}
+
+.r__result:empty {
+  display: none;
+}
+
+.r__result {
+  margin-top: var(--space-4);
+}
+
+.r__actions {
+  /* Clear of the home indicator. */
+  padding-bottom: max(var(--space-2), env(safe-area-inset-bottom));
+}
+
+.res {
+  display: flex;
+  gap: var(--space-3);
+  align-items: flex-start;
+  padding: var(--space-4);
+  border-radius: var(--radius);
+}
+
+.res--ok {
+  background: var(--ok-bg);
+}
+
+.res--ok .res__icon {
+  color: var(--ok);
+}
+
+.res--bad {
+  background: var(--danger-bg);
+}
+
+.res--bad .res__icon {
+  color: var(--danger);
+}
+
+.res__icon {
+  flex: none;
+}
+
+.res__title {
+  font-size: var(--text-lg);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-tight);
+}
+
+.res__msg {
+  margin-top: var(--space-1);
+}
+
+.note {
+  display: grid;
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+  padding-top: var(--space-4);
+  border-top: var(--hairline) solid var(--line);
+}
+
+.note__title {
+  font-size: var(--text-lg);
+  font-weight: var(--weight-semibold);
+}
+
+.note__text {
+  display: grid;
+  gap: var(--space-3);
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.note__items {
+  display: grid;
+  gap: var(--space-2);
+  padding-left: var(--space-6);
+}
+
+/* ---------- Skeleton (same geometry as the ready runner) ---------- */
+
+.sk {
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  animation: pulse 1.4s var(--ease) infinite alternate;
+}
+
+.sk--eyebrow {
+  width: 5rem;
+  height: var(--text-sm);
+}
+
+.sk--name {
+  width: 70%;
+  height: var(--text-2xl);
+  margin-block: var(--space-1) var(--space-3);
+}
+
+.sk--line {
+  width: 45%;
+  height: var(--text-md);
+}
+
+.sk--button {
+  height: calc(var(--tap) + var(--space-5));
+  border-radius: var(--radius-lg);
+}
+
+@keyframes pulse {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0.55;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sk,
+  .spin {
+    animation: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .btn,
+  .res,
+  .r__offline,
+  .sk {
+    border: var(--hairline) solid CanvasText;
+  }
+  .btn:disabled {
+    opacity: 1;
+    color: GrayText;
+  }
+}

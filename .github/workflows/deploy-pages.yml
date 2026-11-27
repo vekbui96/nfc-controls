@@ -1,0 +1,50 @@
+name: Deploy to GitHub Pages
+
+# The PUBLIC build (runner only) at https://vekbui96.github.io/nfc-controls/.
+# The public Commons imports /nfc-controls/embed/v1.js from it (same origin).
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build (Pages, public target)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Verify
+        run: npm run verify
+      - name: Build the public target
+        run: npm run build:public
+      - name: Check it is runner only (and within budget)
+        run: node scripts/check-dist.mjs public
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist/public
+
+  deploy:
+    name: Deploy (Pages)
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

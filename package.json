@@ -1,0 +1,40 @@
+{
+  "name": "nfc-controls",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "NFC controls: the <nfc-controls> micro-frontend (public tag runner, private tag editor) for Commons",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "vite",
+    "sync-tokens": "node scripts/sync-tokens.mjs",
+    "build": "npm run build:public && npm run build:private",
+    "build:public": "node scripts/build.mjs public",
+    "build:private": "node scripts/build.mjs private",
+    "check:dist": "node scripts/check-dist.mjs",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "e2e": "playwright test",
+    "deploy:private": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/deploy-private.ps1",
+    "verify": "npm run format:check && npm run typecheck && npm run test"
+  },
+  "dependencies": {
+    "preact": "10.29.8"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.61.1",
+    "@preact/preset-vite": "2.10.6",
+    "@testing-library/preact": "3.2.6",
+    "@types/node": "24.19.4",
+    "jsdom": "25.0.1",
+    "prettier": "^3.3.3",
+    "typescript": "5.9.3",
+    "vite": "6.4.6",
+    "vitest": "3.2.7"
+  }
+}

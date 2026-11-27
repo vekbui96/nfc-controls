@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>NFC controls</title>
+    <link rel="stylesheet" href="./vendor/commons/tokens-fonts.css" />
+    <link rel="stylesheet" href="./vendor/commons/tokens.css" />
+    <style>
+      html {
+        -webkit-text-size-adjust: 100%;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family: var(--font-sans);
+      }
+      .about {
+        max-width: 40rem;
+        margin: 0 auto;
+        padding: var(--space-8) var(--space-4);
+      }
+      .about a {
+        color: var(--accent);
+      }
+    </style>
+    <script type="module" src="./src/main.ts"></script>
+  </head>
+  <body>
+    <noscript><p>NFC controls needs JavaScript.</p></noscript>
+    <main id="nfc-root"></main>
+  </body>
+</html>

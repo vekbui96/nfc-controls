@@ -1,0 +1,68 @@
+# NFC controls
+
+The `<nfc-controls>` micro-frontend behind Commons' NFC tags: tap a sticker with a phone,
+get one big button that opens a link, shows a note, or counts the tap.
+
+- **Runner** (public): mounted by the public Commons at
+  `https://vekbui96.github.io/commons/#/t/<id>?k=<key>`. Loaded from this repo's Pages
+  site, `https://vekbui96.github.io/nfc-controls/embed/v1.js`.
+- **Editor** (private): the "NFC controls" tab in the private Commons (tailnet only),
+  loaded from `/nfc/embed/v1.js` on the private Commons origin.
+
+The contract with the API, the public gateway and Commons is
+[`docs/nfc-controls-contract.md`](docs/nfc-controls-contract.md).
+
+## How a tap works
+
+1. The phone reads the sticker's link and opens the public Commons in Safari.
+2. Commons takes the key out of the address bar, starts loading the runner and the tag
+   in parallel, and mounts `<nfc-controls mode="runner">` full screen.
+3. The runner reads the tag from the gateway (`GET …/nfc/t/<id>`, key in `X-Tag-Key`) and
+   shows its name and one button. Nothing runs until it's tapped.
+4. The tap sends one run request with an `Idempotency-Key`. Links open within the tap.
+5. If the gateway is down, open-link and note tags still work from the encrypted backup
+   copy on GitHub Pages (taps aren't counted then).
+
+## Mount API
+
+```js
+const m = await import("/nfc-controls/embed/v1.js?t=" + Math.floor(Date.now() / 60000));
+m.preload({ tagId, tagKey, apiBase }); // optional, before mounting
+const handle = m.mount(el, {
+  mode: "runner",
+  source: "public",
+  tagId,
+  tagKey,
+  apiBase: "<gateway>/public/v1",
+  fallbackUrl: "<backup tags.json>",
+  embedded: true,
+  theme: "system",
+  forcedColors: false,
+  onError,
+});
+handle.setTheme("dark");
+handle.unmount();
+```
+
+The editor: `mount(el, { mode: "editor", source: "private", apiBase: "/api/apps/nfc-controls/", sessionUrl: "/api/session", embedded: true })`
+(private build only; the public build throws).
+
+Events (bubbling, composed): `nfc-controls:ready { mode, tagId?, ms }`,
+`nfc-controls:run { tagId, ok, ms }`, `nfc-controls:title { title }`,
+`nfc-controls:error { error }`. `CONTRACT_VERSION = 1`; a breaking change ships as `embed/v2.js`.
+
+## Develop
+
+Node 22+, npm, PowerShell (never Git Bash for builds).
+
+```powershell
+npm install
+npm run verify            # format, typecheck, unit tests
+npm run build             # dist/public and dist/private
+npm run check:dist -- public
+npx playwright test       # fake gateway + API, 390/1440, light/dark
+npm run deploy:private    # server-pc only: mirrors dist/private into D:\services\nfc-web
+```
+
+The standalone page (`index.html`) uses a copy of Commons' tokens in `vendor/commons/`
+(`npm run sync-tokens`, run by every build).

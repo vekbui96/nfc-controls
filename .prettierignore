@@ -1,0 +1,7 @@
+dist/
+node_modules/
+package-lock.json
+vendor/
+docs/nfc-controls-contract.md
+test-results/
+playwright-report/
