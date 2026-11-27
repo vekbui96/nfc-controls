@@ -38,9 +38,6 @@ export interface RunnerProps {
   onTitle?: (title: string) => void;
 }
 
-/** How long an https open_url waits for its count to be sent before navigating. */
-export const OPEN_WAIT_MS = 800;
-
 const defaultNavigate = (url: string) => window.location.assign(url);
 
 export function Runner({
@@ -136,17 +133,9 @@ export function Runner({
         navigate(url);
         return;
       }
-      const count = runPublicTag(apiBase, tag.id, tagKey, idem, { fetch: f, keepalive: true });
-      if (url.startsWith("https:")) {
-        // Give the count a moment; a plain https navigation doesn't need the gesture.
-        busy.current = true;
-        void Promise.race([count, new Promise((r) => setTimeout(r, OPEN_WAIT_MS))]).then(() => {
-          busy.current = false;
-          navigate(url);
-        });
-      } else {
-        navigate(url);
-      }
+      // Contract: send the run with keepalive and don't wait; navigate in the same tap.
+      void runPublicTag(apiBase, tag.id, tagKey, idem, { fetch: f, keepalive: true });
+      navigate(url);
       return;
     }
 

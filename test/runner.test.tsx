@@ -129,15 +129,16 @@ describe("runner: open_url", () => {
     expect(post?.keepalive).toBe(true);
   });
 
-  it("an https link waits briefly for the count, then navigates once", async () => {
+  it("an https link navigates once, inside the tap, with the count sent alongside", async () => {
     const gw = gateway(OPEN);
     const { navigate } = renderRunner(gw.fetch);
     await screen.findByRole("heading", { name: "Demo tag" });
     expect(screen.getByText("Goes to example.com.")).toBeTruthy();
     fireEvent.click(runButton());
-    await screen.findByText("Opening example.com…");
-    await waitFor(() => expect(navigate).toHaveBeenCalledWith("https://example.com/menu"));
+    expect(navigate).toHaveBeenCalledWith("https://example.com/menu");
     expect(navigate).toHaveBeenCalledTimes(1);
+    expect(gw.calls.find((c) => c.method === "POST")?.keepalive).toBe(true);
+    await screen.findByText("Opening example.com…");
   });
 
   it("refuses unsafe schemes (the tag reads as unavailable)", async () => {
