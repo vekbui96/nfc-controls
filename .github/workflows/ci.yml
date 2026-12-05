@@ -29,6 +29,8 @@ jobs:
         run: node scripts/check-dist.mjs public
       - name: Check the private build has the editor
         run: node scripts/check-dist.mjs private
+      - name: Build Storybook (private component library, not deployed)
+        run: npm run build-storybook
       - name: Install Chromium
         run: npx playwright install --with-deps chromium
       - name: Playwright (fake gateway and API, 390 + 1440, light + dark)

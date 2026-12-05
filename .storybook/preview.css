@@ -1,0 +1,11 @@
+/* The preview page, like the standalone index.html: Commons background and type. */
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+}

@@ -66,3 +66,20 @@ npm run deploy:private    # server-pc only: mirrors dist/private into D:\service
 
 The standalone page (`index.html`) uses a copy of Commons' tokens in `vendor/commons/`
 (`npm run sync-tokens`, run by every build).
+
+## Storybook (private component library)
+
+Storybook 10 for Preact + Vite, composed into the private Commons "Components" library
+as app id `nfc-controls`. Stories live next to the components (`src/**/*.stories.tsx`);
+`src/stories/` holds the shadow-root wrapper and the fakes (synthetic tags, an in-memory
+gateway and private API). Stories never call a real server: the mock fetch throws for any
+host that isn't a `.example.test` fake.
+
+```powershell
+npm run storybook         # dev server on :6006
+npm run build-storybook   # storybook-static/ (gitignored), with index.json
+```
+
+The build uses relative paths, so it works from any sub-path (the host serves it at
+`/components/nfc-controls/`). It is never part of `dist/`. `test/stories.test.ts` fails when
+an exported component or a `.btn--*` variant has no story, or a story names a real host.

@@ -49,4 +49,8 @@ commons-backend writes it; copy it here byte for byte, never edit it alone.
 - Deploy public: push `main` (CI + `deploy-pages.yml`). Deploy private:
   `npm run deploy:private` (mirrors `dist/private` into `D:\services\nfc-web` only).
   The `/nfc` serve handler on :8445 is set once by the main session, never by a script.
+- Storybook (private component library, composed by Commons as `nfc-controls`):
+  `npm run build-storybook` -> gitignored `storybook-static/`. Every exported component
+  needs a story (`test/stories.test.ts`); stories use the fakes in `src/stories/mocks.ts`
+  only, never a real host.
 - Every GitHub comment an agent posts as vekbui96 starts with `<!-- claude-agent -->`.

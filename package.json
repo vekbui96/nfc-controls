@@ -21,6 +21,8 @@
     "test:watch": "vitest",
     "e2e": "playwright test",
     "deploy:private": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/deploy-private.ps1",
+    "storybook": "storybook dev -p 6006 --no-open",
+    "build-storybook": "storybook build -o storybook-static --disable-telemetry",
     "verify": "npm run format:check && npm run typecheck && npm run test"
   },
   "dependencies": {
@@ -29,10 +31,13 @@
   "devDependencies": {
     "@playwright/test": "1.61.1",
     "@preact/preset-vite": "2.10.6",
+    "@storybook/addon-a11y": "10.6.10",
+    "@storybook/preact-vite": "10.6.10",
     "@testing-library/preact": "3.2.6",
     "@types/node": "24.19.4",
     "jsdom": "25.0.1",
     "prettier": "^3.3.3",
+    "storybook": "10.6.10",
     "typescript": "5.9.3",
     "vite": "6.4.6",
     "vitest": "3.2.7"
