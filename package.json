@@ -9,7 +9,6 @@
   },
   "scripts": {
     "dev": "vite",
-    "sync-tokens": "node scripts/sync-tokens.mjs",
     "build": "npm run build:public && npm run build:private",
     "build:public": "node scripts/build.mjs public",
     "build:private": "node scripts/build.mjs private",
@@ -26,6 +25,7 @@
     "verify": "npm run format:check && npm run typecheck && npm run test"
   },
   "dependencies": {
+    "@vekbui96/design-system": "github:vekbui96/design-system#v1.0.0",
     "preact": "10.29.8"
   },
   "devDependencies": {

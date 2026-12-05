@@ -1,6 +1,7 @@
 import type { Preview } from "@storybook/preact-vite";
-import "../vendor/commons/tokens-fonts.css";
-import "../vendor/commons/tokens.css";
+import "@vekbui96/design-system/fonts/commons.css";
+import "@vekbui96/design-system/tokens.css";
+import "@vekbui96/design-system/themes/commons.css";
 import "./preview.css";
 
 /** Commons themes: the tokens follow <html data-theme>, or the system setting when it is unset. */

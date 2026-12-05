@@ -231,12 +231,12 @@ export function RunnerView({
           Loading the tag…
         </span>
         <div class="r__body" aria-hidden="true">
-          <div class="sk sk--eyebrow" />
-          <div class="sk sk--name" />
-          <div class="sk sk--line" />
+          <div class="ui-skeleton sk--eyebrow" />
+          <div class="ui-skeleton sk--name" />
+          <div class="ui-skeleton sk--line" />
         </div>
         <div class="r__actions" aria-hidden="true">
-          <div class="sk sk--button" />
+          <div class="ui-skeleton sk--button" />
         </div>
       </div>
     );
@@ -263,7 +263,12 @@ export function RunnerView({
           <p class="r__detail">Try again in a little while.</p>
         </div>
         <div class="r__actions">
-          <button type="button" class="btn btn--secondary btn--big" onClick={onRetry} disabled={state.busy}>
+          <button
+            type="button"
+            class="ui-button ui-button--secondary ui-button--lg ui-button--block"
+            onClick={onRetry}
+            disabled={state.busy}
+          >
             {state.busy ? "Trying…" : "Try again"}
           </button>
         </div>
@@ -284,25 +289,23 @@ export function RunnerView({
         {tag.action.type !== "open_url" && words.title !== tag.name && <p class="r__what">{words.title}</p>}
         <p class="r__detail">{words.detail}</p>
         {offline && (
-          <p class="r__offline">The server is offline, so this is a saved copy. This tap isn't counted.</p>
+          <p class="ui-notice ui-notice--warn r__offline">
+            The server is offline, so this is a saved copy. This tap isn't counted.
+          </p>
         )}
         <div class="r__result" role="status" aria-live="polite">
           {state.kind === "done" && (
-            <div class="res res--ok">
+            <div class="ui-notice ui-notice--ok">
               <StatusIcon ok />
-              <div>
-                <p class="res__title">Done</p>
-                {state.message && <p class="res__msg">{state.message}</p>}
-              </div>
+              <p class="ui-notice__title">Done</p>
+              {state.message && <p class="ui-notice__text">{state.message}</p>}
             </div>
           )}
           {state.kind === "failed" && (
-            <div class="res res--bad">
+            <div class="ui-notice ui-notice--danger">
               <StatusIcon ok={false} />
-              <div>
-                <p class="res__title">Didn't work</p>
-                <p class="res__msg">{state.message}</p>
-              </div>
+              <p class="ui-notice__title">Didn't work</p>
+              <p class="ui-notice__text">{state.message}</p>
             </div>
           )}
         </div>
@@ -311,13 +314,13 @@ export function RunnerView({
       <div class="r__actions">
         <button
           type="button"
-          class={`btn btn--big ${state.kind === "done" ? "btn--secondary" : "btn--primary"}`}
+          class={`ui-button ui-button--lg ui-button--block ${state.kind === "done" ? "ui-button--secondary" : "ui-button--primary"}`}
           onClick={onRun}
           disabled={running}
           aria-busy={running ? "true" : undefined}
           data-run=""
         >
-          {running && <span class="spin" aria-hidden="true" />}
+          {running && <span class="ui-spinner" aria-hidden="true" />}
           {label}
         </button>
       </div>
@@ -349,7 +352,14 @@ function Note({ note }: { note: NoteParams }) {
 
 function StatusIcon({ ok }: { ok: boolean }) {
   return (
-    <svg class="res__icon" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" focusable="false">
+    <svg
+      class="ui-notice__icon"
+      viewBox="0 0 24 24"
+      width="28"
+      height="28"
+      aria-hidden="true"
+      focusable="false"
+    >
       <circle cx="12" cy="12" r="9.25" fill="none" stroke="currentColor" stroke-width="1.75" />
       {ok ? (
         <path

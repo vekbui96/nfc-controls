@@ -6,7 +6,7 @@
  *                      (story files and src/stories/ helpers aside)
  *   has a story      = some *.stories.tsx file uses it as `component: Name` or renders `<Name`
  *
- * Button variants are CSS only (.btn--* in src/styles.css); each must appear in a story.
+ * Button variants are design-system classes (ui-button--*); each one the app uses must appear in a story.
  */
 import { readdirSync, readFileSync } from "node:fs";
 import { join, relative, resolve } from "node:path";
@@ -50,9 +50,9 @@ describe("Storybook coverage", () => {
     expect(missing.map((c) => `${c.file}: ${c.name}`)).toEqual([]);
   });
 
-  it("every button variant appears in a story", () => {
-    const css = readFileSync(join(SRC, "styles.css"), "utf8");
-    const variants = [...new Set([...css.matchAll(/\.(btn--[a-z-]+)/g)].map((m) => m[1]!))];
+  it("every button variant the app uses appears in a story", () => {
+    const app = components.map(({ file }) => readFileSync(join(SRC, file), "utf8")).join("\n");
+    const variants = [...new Set([...app.matchAll(/\b(ui-button--[a-z-]+)/g)].map((m) => m[1]!))];
     expect(variants.length).toBeGreaterThan(0);
     expect(variants.filter((v) => !new RegExp(`\\b${v}\\b`).test(storyText))).toEqual([]);
   });

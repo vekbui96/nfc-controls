@@ -5,7 +5,7 @@
  *   /harness.html            a host page: mounts <nfc-controls> with the options in the hash (JSON)
  *   /nfc/...                 dist/private (the editor build, as on :8445/nfc/)
  *   /nfc-controls/...        dist/public  (the runner build, as on Pages)
- *   /vendor/...              vendor/commons (tokens + fonts, standing in for the host's)
+ *   /vendor/...              the design system's dist/ (commons theme + fonts, standing in for the host's)
  *   /gw/public/v1/nfc/t/:id  the fake public gateway; behaviour is chosen by the tag id (SCENARIOS)
  *   /backup/nfc-public.json  the fake static backup copy
  *   /api/session, /api/apps/nfc-controls/...  the fake private API (in memory; POST /__reset clears it)
@@ -76,8 +76,9 @@ const HARNESS = `<!doctype html>
 <html lang="en"><head><meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>Host</title>
-<link rel="stylesheet" href="/vendor/tokens-fonts.css" />
+<link rel="stylesheet" href="/vendor/fonts/commons.css" />
 <link rel="stylesheet" href="/vendor/tokens.css" />
+<link rel="stylesheet" href="/vendor/themes/commons.css" />
 <style>
   html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text); font-family: var(--font-sans); }
   .top { max-width: 42.5rem; margin: 0 auto; padding: var(--space-3) var(--space-4); color: var(--accent); }
@@ -307,7 +308,7 @@ createServer(async (req, res) => {
     const mounts = [
       ["/nfc-controls/", join(ROOT, "dist", "public")],
       ["/nfc/", join(ROOT, "dist", "private")],
-      ["/vendor/", join(ROOT, "vendor", "commons")],
+      ["/vendor/", join(ROOT, "node_modules", "@vekbui96", "design-system", "dist")],
     ];
     for (const [prefix, dir] of mounts) {
       if (path.startsWith(prefix)) {

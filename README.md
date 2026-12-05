@@ -64,8 +64,21 @@ npx playwright test       # fake gateway + API, 390/1440, light/dark
 npm run deploy:private    # server-pc only: mirrors dist/private into D:\services\nfc-web
 ```
 
-The standalone page (`index.html`) uses a copy of Commons' tokens in `vendor/commons/`
-(`npm run sync-tokens`, run by every build).
+## Styles: the shared design system
+
+All component styling comes from [`@vekbui96/design-system`](https://github.com/vekbui96/design-system)
+(commons theme), pinned to a release tag in `package.json`
+(`github:vekbui96/design-system#vX.Y.Z`). The markup uses its `ui-*` classes (`ui-button`,
+`ui-notice`, `ui-field`, `ui-input`, `ui-listrow`, `ui-badge`, `ui-skeleton`, ...).
+`src/styles.css` and `src/editor/editor.css` `@import` only the component files they need (the
+public runner stays inside its 20 KB budget) and add layout and text styles. Inside a host the token
+values inherit through the shadow root; the standalone page loads the theme itself (`src/page.css`).
+
+- `test/design-system.test.ts`: no restyling of `ui-*` classes, no component styling (backgrounds,
+  boxes, radii) outside the documented exceptions in `test/design-system.ts`, every `ui-*` class used
+  exists in the package, and the pin is the latest tag (a warning locally or offline, a failure in CI).
+- To update: `npm install --save-exact github:vekbui96/design-system#vX.Y.Z`, then verify, e2e and
+  Storybook. Never edit the design system from here; changes to it are Ve's.
 
 ## Storybook (private component library)
 

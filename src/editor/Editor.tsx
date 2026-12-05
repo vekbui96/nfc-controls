@@ -117,14 +117,14 @@ export function Editor({ apiBase, sessionUrl, initialTagId, fetch: f, onReady }:
     <div class="ed">
       <div class="ed__head">
         <h2 class="ed__title">Tags</h2>
-        <button type="button" class="btn btn--primary" onClick={() => setView({ kind: "new" })}>
+        <button type="button" class="ui-button ui-button--primary" onClick={() => setView({ kind: "new" })}>
           New tag
         </button>
       </div>
       {loadError && (
-        <div class="ed__notice" role="alert">
+        <div class="ui-notice" role="alert">
           <p>{loadError}</p>
-          <button type="button" class="btn btn--secondary" onClick={() => void reload()}>
+          <button type="button" class="ui-button ui-button--secondary" onClick={() => void reload()}>
             Retry
           </button>
         </div>
@@ -141,19 +141,25 @@ export function Editor({ apiBase, sessionUrl, initialTagId, fetch: f, onReady }:
         </p>
       )}
       {tags && tags.length > 0 && (
-        <ul class="list" aria-label="Tags">
+        <ul class="ui-list ui-list--ruled" aria-label="Tags">
           {tags.map((tag) => (
-            <li key={tag.id}>
-              <button type="button" class="row" onClick={() => setView({ kind: "detail", id: tag.id })}>
-                <span class="row__main">
-                  <span class="row__name">{tag.name}</span>
-                  <span class="row__meta">
+            <li key={tag.id} class="ui-listrow">
+              <button
+                type="button"
+                class="ui-listrow__link ui-listrow__link--no-mark"
+                onClick={() => setView({ kind: "detail", id: tag.id })}
+              >
+                <span class="ui-listrow__text">
+                  <span class="ui-listrow__title">{tag.name}</span>
+                  <span class="ui-listrow__desc">
                     {TYPE_LABEL[tag.action.type]} · <span class="num">{taps(tag)}</span>
                   </span>
                 </span>
-                {!tag.enabled && <span class="pill">Off</span>}
-                <span class="row__chev" aria-hidden="true">
-                  ›
+                <span class="ui-listrow__end">
+                  {!tag.enabled && <span class="ui-badge ui-badge--sm ui-badge--warn">Off</span>}
+                  <span class="ui-listrow__arrow" aria-hidden="true">
+                    ›
+                  </span>
                 </span>
               </button>
             </li>
@@ -300,10 +306,10 @@ function TagForm({
       <div class="ed__head">
         <h2 class="ed__title">{tag ? "Edit tag" : "New tag"}</h2>
       </div>
-      <label class="field">
-        <span class="field__label">Name</span>
+      <label class="ui-field">
+        <span class="ui-field__label">Name</span>
         <input
-          class="input"
+          class="ui-input"
           value={d.name}
           onInput={set("name")}
           maxLength={60}
@@ -311,20 +317,22 @@ function TagForm({
           autoComplete="off"
         />
       </label>
-      <label class="field">
-        <span class="field__label">What a tap does</span>
-        <select class="input" value={d.type} onChange={set("type")}>
-          <option value="open_url">{TYPE_LABEL.open_url}</option>
-          <option value="log">{TYPE_LABEL.log}</option>
-          <option value="note">{TYPE_LABEL.note}</option>
-        </select>
+      <label class="ui-field">
+        <span class="ui-field__label">What a tap does</span>
+        <span class="ui-select">
+          <select class="ui-input ui-select__control" value={d.type} onChange={set("type")}>
+            <option value="open_url">{TYPE_LABEL.open_url}</option>
+            <option value="log">{TYPE_LABEL.log}</option>
+            <option value="note">{TYPE_LABEL.note}</option>
+          </select>
+        </span>
       </label>
       {d.type === "open_url" && (
         <>
-          <label class="field">
-            <span class="field__label">Link</span>
+          <label class="ui-field">
+            <span class="ui-field__label">Link</span>
             <input
-              class="input mono"
+              class="ui-input mono"
               type="url"
               inputMode="url"
               value={d.url}
@@ -333,15 +341,15 @@ function TagForm({
               autoComplete="off"
               spellcheck={false}
             />
-            <span class="field__hint">
+            <span class="ui-field__hint">
               An https:// link, or shortcuts://run-shortcut?name=… to run the tapper's own Shortcut of that
               name.
             </span>
           </label>
-          <label class="field">
-            <span class="field__label">Button text (optional)</span>
+          <label class="ui-field">
+            <span class="ui-field__label">Button text (optional)</span>
             <input
-              class="input"
+              class="ui-input"
               value={d.label}
               onInput={set("label")}
               maxLength={60}
@@ -352,44 +360,50 @@ function TagForm({
       )}
       {d.type === "log" && (
         <>
-          <label class="field">
-            <span class="field__label">What a tap counts</span>
+          <label class="ui-field">
+            <span class="ui-field__label">What a tap counts</span>
             <input
-              class="input"
+              class="ui-input"
               value={d.label}
               onInput={set("label")}
               maxLength={60}
               placeholder="Fed the cat"
             />
-            <span class="field__hint">You see the count here. People tapping the tag don't.</span>
+            <span class="ui-field__hint">You see the count here. People tapping the tag don't.</span>
           </label>
         </>
       )}
       {d.type === "note" && (
         <>
-          <label class="field">
-            <span class="field__label">Title (optional)</span>
-            <input class="input" value={d.title} onInput={set("title")} maxLength={80} placeholder="Wi-Fi" />
+          <label class="ui-field">
+            <span class="ui-field__label">Title (optional)</span>
+            <input
+              class="ui-input"
+              value={d.title}
+              onInput={set("title")}
+              maxLength={80}
+              placeholder="Wi-Fi"
+            />
           </label>
-          <label class="field">
-            <span class="field__label">Note</span>
+          <label class="ui-field">
+            <span class="ui-field__label">Note</span>
             <textarea
-              class="input input--area"
+              class="ui-input ui-input--area"
               value={d.text}
               onInput={set("text")}
               maxLength={4000}
               rows={4}
             />
           </label>
-          <label class="field">
-            <span class="field__label">List (optional, one item per line)</span>
-            <textarea class="input input--area" value={d.items} onInput={set("items")} rows={4} />
+          <label class="ui-field">
+            <span class="ui-field__label">List (optional, one item per line)</span>
+            <textarea class="ui-input ui-input--area" value={d.items} onInput={set("items")} rows={4} />
           </label>
         </>
       )}
       <p class="ed__warn">Anyone with this tag can see its name and run it. Keep it to harmless things.</p>
       {(error || problems.length > 0) && (
-        <div class="ed__error" role="alert">
+        <div class="ui-notice ui-notice--danger ed__error" role="alert">
           {error && <p>{error}</p>}
           {problems.length > 0 && (
             <ul>
@@ -401,10 +415,10 @@ function TagForm({
         </div>
       )}
       <div class="ed__actions">
-        <button type="submit" class="btn btn--primary" disabled={saving}>
+        <button type="submit" class="ui-button ui-button--primary" disabled={saving}>
           {saving ? "Saving…" : tag ? "Save" : "Make tag"}
         </button>
-        <button type="button" class="btn btn--secondary" onClick={onCancel} disabled={saving}>
+        <button type="button" class="ui-button ui-button--secondary" onClick={onCancel} disabled={saving}>
           Cancel
         </button>
       </div>
@@ -504,7 +518,7 @@ function TagDetail({
   if (!tag) {
     return (
       <div class="ed">
-        <button type="button" class="btn btn--ghost back" onClick={onBack}>
+        <button type="button" class="ui-button ui-button--ghost back" onClick={onBack}>
           ‹ All tags
         </button>
         {error ? (
@@ -523,7 +537,7 @@ function TagDetail({
 
   return (
     <div class="ed">
-      <button type="button" class="btn btn--ghost back" onClick={onBack}>
+      <button type="button" class="ui-button ui-button--ghost back" onClick={onBack}>
         ‹ All tags
       </button>
       <div class="ed__head">
@@ -533,16 +547,16 @@ function TagDetail({
             {words.title}. {words.detail}
           </p>
         </div>
-        {!tag.enabled && <span class="pill">Off</span>}
+        {!tag.enabled && <span class="ui-badge ui-badge--sm ui-badge--warn">Off</span>}
       </div>
 
       {fresh && link && (
-        <p class="ed__ok" role="status">
+        <p class="ui-notice ui-notice--ok" role="status">
           Tag made. Now copy its link and write it to a sticker.
         </p>
       )}
       {error && (
-        <p class="ed__error" role="alert">
+        <p class="ui-notice ui-notice--danger ed__error" role="alert">
           {error}
         </p>
       )}
@@ -557,12 +571,12 @@ function TagDetail({
               {shown ? link : maskLink(link)}
             </p>
             <div class="ed__actions">
-              <button type="button" class="btn btn--primary" onClick={() => void copy(link)}>
+              <button type="button" class="ui-button ui-button--primary" onClick={() => void copy(link)}>
                 {copied ? "Copied" : "Copy link"}
               </button>
               <button
                 type="button"
-                class="btn btn--secondary"
+                class="ui-button ui-button--secondary"
                 onClick={() => setShown(!shown)}
                 aria-pressed={shown}
               >
@@ -655,12 +669,17 @@ function TagDetail({
           Manage
         </h3>
         <div class="ed__actions">
-          <button type="button" class="btn btn--secondary" onClick={onEdit} disabled={busy !== null}>
+          <button
+            type="button"
+            class="ui-button ui-button--secondary"
+            onClick={onEdit}
+            disabled={busy !== null}
+          >
             Edit
           </button>
           <button
             type="button"
-            class="btn btn--secondary"
+            class="ui-button ui-button--secondary"
             disabled={busy !== null}
             onClick={() => void act("enabled", () => api.replaceTag(tag, { enabled: !tag.enabled }))}
           >
@@ -669,7 +688,7 @@ function TagDetail({
           {tag.action.type === "log" && (
             <button
               type="button"
-              class="btn btn--secondary"
+              class="ui-button ui-button--secondary"
               disabled={busy !== null}
               onClick={() => setConfirm("reset")}
             >
@@ -679,7 +698,7 @@ function TagDetail({
           {link && (
             <button
               type="button"
-              class="btn btn--secondary"
+              class="ui-button ui-button--secondary"
               disabled={busy !== null}
               onClick={() => setConfirm("rotate")}
             >
@@ -688,7 +707,7 @@ function TagDetail({
           )}
           <button
             type="button"
-            class="btn btn--secondary btn--danger-text"
+            class="ui-button ui-button--danger-outline"
             disabled={busy !== null}
             onClick={() => setConfirm("delete")}
           >
@@ -697,50 +716,50 @@ function TagDetail({
         </div>
         {!tag.enabled && <p class="ed__muted">Switched off: tapping it says it isn't available.</p>}
         {confirm === "reset" && (
-          <div class="confirm" role="group" aria-label="Confirm reset">
+          <div class="ui-notice ui-notice--warn" role="group" aria-label="Confirm reset">
             <p>Set the count back to 0? The tap history stays.</p>
             <div class="ed__actions">
               <button
                 type="button"
-                class="btn btn--primary"
+                class="ui-button ui-button--primary"
                 disabled={busy !== null}
                 onClick={() => void act("reset", () => api.resetCount(tag.id))}
               >
                 {busy === "reset" ? "Resetting…" : "Reset to 0"}
               </button>
-              <button type="button" class="btn btn--secondary" onClick={() => setConfirm(null)}>
+              <button type="button" class="ui-button ui-button--secondary" onClick={() => setConfirm(null)}>
                 Cancel
               </button>
             </div>
           </div>
         )}
         {confirm === "rotate" && (
-          <div class="confirm" role="group" aria-label="Confirm new key">
+          <div class="ui-notice ui-notice--warn" role="group" aria-label="Confirm new key">
             <p>
               A new key stops the old link at once. You'll need to write the sticker again with the new link.
             </p>
             <div class="ed__actions">
               <button
                 type="button"
-                class="btn btn--primary"
+                class="ui-button ui-button--primary"
                 disabled={busy !== null}
                 onClick={() => void act("rotate", () => api.rotateKey(tag.id))}
               >
                 {busy === "rotate" ? "Making…" : "Make a new key"}
               </button>
-              <button type="button" class="btn btn--secondary" onClick={() => setConfirm(null)}>
+              <button type="button" class="ui-button ui-button--secondary" onClick={() => setConfirm(null)}>
                 Cancel
               </button>
             </div>
           </div>
         )}
         {confirm === "delete" && (
-          <div class="confirm" role="group" aria-label="Confirm delete">
+          <div class="ui-notice ui-notice--warn" role="group" aria-label="Confirm delete">
             <p>Delete “{tag.name}” and its history? Its sticker will stop working.</p>
             <div class="ed__actions">
               <button
                 type="button"
-                class="btn btn--danger"
+                class="ui-button ui-button--danger"
                 disabled={busy !== null}
                 onClick={async () => {
                   setBusy("delete");
@@ -755,7 +774,7 @@ function TagDetail({
               >
                 {busy === "delete" ? "Deleting…" : "Delete tag"}
               </button>
-              <button type="button" class="btn btn--secondary" onClick={() => setConfirm(null)}>
+              <button type="button" class="ui-button ui-button--secondary" onClick={() => setConfirm(null)}>
                 Cancel
               </button>
             </div>

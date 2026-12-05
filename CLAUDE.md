@@ -33,9 +33,10 @@ commons-backend writes it; copy it here byte for byte, never edit it alone.
   It is a mount option kept in a private field and sent only as `X-Tag-Key`.
 - Public wording is neutral: never "Tailscale" or "private". Unavailable is always
   "This tag isn't available." (the gateway gives one answer for every failure).
-- Styles: Commons semantic roles and scale tokens only (`test/roles.ts`,
-  `test/styles.test.ts`); they inherit through the shadow root. Commons'
-  `tokens.test.ts` checks the same role list exists in light and dark.
+- Styles: components come from the shared design system `@vekbui96/design-system` (commons
+  theme, `ui-*` classes), pinned to a tag; our CSS is layout and text only, roles and scale tokens
+  only (`test/roles.ts`, `test/styles.test.ts`, `test/design-system.test.ts` with its documented
+  exceptions). Tokens inherit through the shadow root. Never edit the design system from here.
 - Mobile first: 44px targets, the Run button 64px in the lower third, hover only under
   `@media (hover: hover)`, light + dark + forced colours.
 - Embedded: no `document.title`, hash or history writes (events instead).

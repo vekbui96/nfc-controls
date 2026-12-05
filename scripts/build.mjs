@@ -12,8 +12,6 @@ if (target !== "public" && target !== "private") {
   console.error(`build: target must be "public" or "private" (got ${JSON.stringify(target)})`);
   process.exit(2);
 }
-const sync = spawnSync(process.execPath, ["scripts/sync-tokens.mjs"], { stdio: "inherit" });
-if (sync.status !== 0) process.exit(sync.status ?? 1);
 const vite = spawnSync(process.execPath, ["node_modules/vite/bin/vite.js", "build"], {
   stdio: "inherit",
   env: { ...process.env, NFC_TARGET: target },

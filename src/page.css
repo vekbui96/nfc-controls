@@ -1,0 +1,8 @@
+/*
+ * The standalone page's host styles (index.html): the design system's commons theme,
+ * as on the Commons host. Embedded, the host page provides these and they inherit
+ * through the shadow root.
+ */
+@import "@vekbui96/design-system/fonts/commons.css";
+@import "@vekbui96/design-system/tokens.css";
+@import "@vekbui96/design-system/themes/commons.css";
