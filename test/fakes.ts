@@ -15,7 +15,7 @@ export interface Call {
 
 export type Handler = (
   call: Call,
-) => { status: number; body?: unknown; headers?: Record<string, string> } | "network";
+) => { status: number; body?: unknown; raw?: string; headers?: Record<string, string> } | "network";
 
 export function json(status: number, body: unknown) {
   return { status, body };
@@ -37,6 +37,12 @@ export function fakeFetch(handler: Handler) {
     calls.push(call);
     const answer = handler(call);
     if (answer === "network") throw new TypeError("Failed to fetch");
+    // raw: a non-JSON answer (e.g. Cloudflare's HTML error page in front of the gateway).
+    if (answer.raw !== undefined)
+      return new Response(answer.raw, {
+        status: answer.status,
+        headers: { "Content-Type": "text/html", ...answer.headers },
+      });
     return new Response(answer.body === undefined ? null : JSON.stringify(answer.body), {
       status: answer.status,
       headers: { "Content-Type": "application/json", ...answer.headers },

@@ -46,17 +46,27 @@ export function tagUrl(base: string, id: string): string {
 
 function retryAfter(body: Record<string, unknown>, res: Response): number {
   const fromBody = typeof body.retryAfter === "number" ? body.retryAfter : NaN;
-  const fromHeader = Number(res.headers.get("Retry-After"));
+  // No header is NaN, not Number(null) === 0 (which would retry after 1 s, not 60).
+  const header = res.headers.get("Retry-After");
+  const fromHeader = header === null || header.trim() === "" ? NaN : Number(header);
   const value = Number.isFinite(fromBody) ? fromBody : Number.isFinite(fromHeader) ? fromHeader : 60;
   return Math.max(1, Math.min(3600, Math.round(value)));
 }
 
-async function body(res: Response): Promise<Record<string, unknown>> {
+/**
+ * The answer's JSON object, or null when it isn't one. A non-JSON answer comes
+ * from something in front of the gateway (Cloudflare's 502/503/530 HTML pages,
+ * its own 429, a challenge page), never from the gateway itself, so callers
+ * treat it like a network error (contract: "Public edge (Cloudflare)").
+ */
+async function body(res: Response): Promise<Record<string, unknown> | null> {
   try {
     const value: unknown = await res.json();
-    return typeof value === "object" && value !== null ? (value as Record<string, unknown>) : {};
+    return typeof value === "object" && value !== null && !Array.isArray(value)
+      ? (value as Record<string, unknown>)
+      : null;
   } catch {
-    return {};
+    return null;
   }
 }
 
@@ -94,8 +104,8 @@ export async function getPublicTag(
       signal: t.signal,
     });
     const json = await body(res);
-    if (res.status === 429) return { kind: "rate_limited", retryAfter: retryAfter(json, res) };
-    if (res.status >= 500) return { kind: "down" };
+    if (res.status === 429) return { kind: "rate_limited", retryAfter: retryAfter(json ?? {}, res) };
+    if (res.status >= 500 || json === null) return { kind: "down" };
     if (!res.ok) return { kind: "unavailable" };
     const tag = parsePublicTag(json.tag);
     return tag && tag.id === id ? { kind: "ok", tag } : { kind: "unavailable" };
@@ -134,7 +144,8 @@ export async function runPublicTag(
       signal: keepalive ? undefined : t.signal,
     });
     const json = await body(res);
-    if (res.status === 429) return { kind: "rate_limited", retryAfter: retryAfter(json, res) };
+    if (res.status === 429) return { kind: "rate_limited", retryAfter: retryAfter(json ?? {}, res) };
+    if (json === null) return { kind: "down" };
     if (res.status === 404) return { kind: "unavailable" };
     if (res.status === 503 && json.error === "busy")
       return { kind: "busy", retryAfter: retryAfter(json, res) };
